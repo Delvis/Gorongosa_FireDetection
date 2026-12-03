@@ -86,14 +86,22 @@ Register at [NASA Earthdata Login](https://urs.earthdata.nasa.gov/). You must be
 Go to the [FIRMS Archive Download Tool](https://firms.modaps.eosdis.nasa.gov/download/).
 
 ### Step 3: Configure Your Request
-- **Area of Interest**: Select "Country" (Mozambique).
-- **Satellite/Sensor**: Choose **VIIRS S-NPP** for <2025 (Recommended for long-term consistency) and **NOAA-21** for >2025.
-- **Date Range**: Enter your desired range (e.g., 2025-01-01 to present).
+- **Area of Interest**: Select **Country** → **Mozambique**.
+- **Satellite / Sensor**:
+  - **2017–2025**: Select **VIIRS S-NPP** (recommended for long-term archive consistency; note that S-NPP FIRMS delivery ended on November 2, 2026).
+  - **2026 onward**: Select **VIIRS NOAA-21** for current and ongoing detections.
+- **Date Range**: Enter the target period (e.g., `2026-01-01` to present).
 - **File Format**: Select **CSV**.
 
-### Step 4: Submit and Download
-Place the resulting CSVs into the `fire_moz_archive/` directory, or in `fire_moz_current_year/` directory if they are recent NRT files. Ensure they follow the naming convention `YYYY_Mozambique_SUOMI_VIIRS_C2.csv` for the automation to detect them. If you are downloading more recent data to update the results, use the `YYYY_fire_nrt.csv` convention.
+### Step 4: Submit, Download, and Organize Files
+Extract the downloaded archive and place the CSV files in the appropriate directory using the exact naming conventions required by the pipeline:
 
+- **Historical Archive Data (`fires_moz_archive/`)**:
+  - Use for completed annual archive datasets.
+  - Naming convention: `YYYY_Mozambique_SUOMI_VIIRS_C2.csv`
+- **Current-Year NRT Data (`fires_moz_current_year/`)**:
+  - Use for ongoing near-real-time (NRT) updates.
+  - Naming convention: `YYYY_fire_nrt.csv` (and `YYYY_fire_nrt_2.csv` if splitting a single year into two exports).
 ### NASA FIRMS Tutorial
 [![NASA FIRMS Tutorial](https://img.youtube.com/vi/xGGDMO8OTuw/0.jpg)](https://www.youtube.com/watch?v=xGGDMO8OTuw)
 
