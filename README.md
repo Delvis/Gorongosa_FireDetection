@@ -87,8 +87,8 @@ Go to the [FIRMS Archive Download Tool](https://firms.modaps.eosdis.nasa.gov/dow
 
 ### Step 3: Configure Your Request
 - **Area of Interest**: Select "Country" (Mozambique).
-- **Satellite/Sensor**: Choose **VIIRS S-NPP** (Recommended for long-term consistency).
-- **Date Range**: Enter your desired range (e.g., 2017-01-01 to Present).
+- **Satellite/Sensor**: Choose **VIIRS S-NPP** for <2025 (Recommended for long-term consistency) and **NOAA-21** for >2025.
+- **Date Range**: Enter your desired range (e.g., 2025-01-01 to present).
 - **File Format**: Select **CSV**.
 
 ### Step 4: Submit and Download

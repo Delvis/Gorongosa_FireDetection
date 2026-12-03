@@ -41,6 +41,12 @@ load_viirs_regions <- function(shapefile_dir = "shapefiles") {
   )
   gorongosa <- st_set_crs(gorongosa, 4326)
   
+  # Keep only the largest polygon part (remove unwanted southern pieces)
+  gorongosa <- gorongosa |>
+    st_cast("MULTIPOLYGON") |>
+    st_cast("POLYGON") |>
+    (\(x) x[which.max(st_area(x)), ])()
+  
   
   total <- st_read(
     file.path(shapefile_dir,
